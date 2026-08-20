@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threads Across Time — A Visual Journey Through Indian Art</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#15132a;
+    --ink-2:#211d3d;
+    --ink-3:#2a2549;
+    --parchment:#ecdfc0;
+    --parchment-dim:#cbbd9c;
+    --sandstone:#c99a4d;
+    --vermillion:#b5382b;
+    --teal:#3d7669;
+    --text-light:#f2ead6;
+    --text-dim:#a79cc7;
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(201,154,77,0.14), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(61,118,105,0.14), transparent 45%),
+      var(--ink);
+    color:var(--text-light);
+    font-family:'Spectral', Georgia, serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--vermillion); color:var(--text-light); }
+
+  h1,h2,h3{
+    font-family:'Cinzel', 'Times New Roman', serif;
+    letter-spacing:0.02em;
+    margin:0;
+  }
+  .label{
+    font-family:'Jost', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:11px;
+  }
+
+  a{ color:inherit; }
+
+  /* HERO SECTION */
+  .hero{
+    position:relative;
+    padding:88px 6vw 64px;
+    overflow:hidden;
+    border-bottom:1px solid rgba(236,223,192,0.14);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(236,223,192,0.035) 0 1px, transparent 1px 90px),
+      repeating-linear-gradient(25deg, rgba(236,223,192,0.03) 0 1px, transparent 1px 120px);
+    pointer-events:none;
+  }
+  .hero-eyebrow{ color:var(--sandstone); margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .hero-eyebrow::before{ content:""; width:26px; height:1px; background:var(--sandstone); display:inline-block;}
+  .hero h1{
+    font-size:clamp(34px, 5.4vw, 64px);
+    line-height:1.06;
+    color:var(--text-light);
+    max-width:15ch;
+  }
+  .hero h1 em{ font-style:normal; color:var(--sandstone); }
+  .hero p.lede{
+    max-width:56ch;
+    margin-top:22px;
+    font-size:18px;
+    line-height:1.6;
+    color:var(--text-dim);
+  }
+  .hero-meta{
+    margin-top:36px;
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{ border-left:1px solid rgba(236,223,192,0.25); padding-left:14px; }
+  .hero-meta .num{ font-family:'Cinzel',serif; font-size:22px; color:var(--parchment); display:block; }
+  .hero-meta .cap{ font-family:'Jost',sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); }
+
+  /* TIMELINE TRACK */
+  .timeline-section{ padding:56px 0 90px; }
+  .timeline-heading{ padding:0 6vw; margin-bottom:34px; display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  .timeline-heading h2{ font-size:26px; color:var(--parchment); }
+  .timeline-heading .hint{ font-family:'Jost',sans-serif; font-size:12.5px; color:var(--text-dim); letter-spacing:.04em;}
+  .timeline-heading .hint kbd{ font-family:inherit; background:var(--ink-3); border:1px solid rgba(236,223,192,.2); padding:1px 6px; border-radius:4px; font-size:11px;}
+
+  .track-wrap{
+    position:relative;
+    padding:0 6vw 26px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color: var(--sandstone) transparent;
+  }
+  .track-wrap::-webkit-scrollbar{ height:8px; }
+  .track-wrap::-webkit-scrollbar-thumb{ background:var(--sandstone); border-radius:8px; }
+  .track-wrap::-webkit-scrollbar-track{ background:rgba(236,223,192,0.06); }
+
+  .track{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    gap:0;
+    min-width:max-content;
+    padding-top:10px;
+  }
+
+  .river-svg{
+    position:absolute;
+    left:0; right:0; bottom:150px;
+    width:100%; height:60px;
+    pointer-events:none;
+  }
+
+  .node{
+    position:relative;
+    width:236px;
+    flex:0 0 auto;
+    padding:0 18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .node .stem{
+    width:2px; height:56px;
+    background:linear-gradient(to bottom, transparent, var(--accent, var(--sandstone)) 70%);
+  }
+  .node .dot{
+    width:15px; height:15px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2.5px solid var(--accent, var(--sandstone));
+    margin:-8px 0 18px;
+    box-shadow:0 0 0 5px var(--ink);
+  }
+  .badge-btn{
+    all:unset;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    border-radius:var(--radius);
+    padding:18px 14px 20px;
+    background:var(--ink-2);
+    border:1px solid rgba(236,223,192,0.1);
+    transition:transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .badge-btn:hover, .badge-btn:focus-visible{
+    transform:translateY(-6px);
+    border-color:var(--accent, var(--sandstone));
+    background:var(--ink-3);
+    box-shadow:0 14px 30px -14px rgba(0,0,0,0.6);
+  }
+  .badge-btn:focus-visible{ outline:2px solid var(--accent, var(--sandstone)); outline-offset:3px; }
+
+  /* PHOTO CONTAINER ON TRACK */
+  .img-wrap {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--accent, var(--sandstone));
+    background: var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+  }
+
+  .artifact-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .img-wrap.img-fallback{
+    display:flex; align-items:center; justify-content:center;
+  }
+  .img-wrap .fallback-glyph{
+    font-family:'Cinzel',serif;
+    font-size:26px;
+    color:var(--accent, var(--sandstone));
+    opacity:.7;
+  }
+
+  .badge-btn .era{ font-family:'Jost',sans-serif; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); }
+  .badge-btn .date{ font-family:'Cinzel',serif; font-size:15px; color:var(--parchment); }
+  .badge-btn .title{ font-size:16.5px; line-height:1.3; color:var(--text-light); }
+  .badge-btn .artifact{ font-family:'Jost',sans-serif; font-size:12px; color:var(--accent, var(--sandstone)); }
+
+  /* MODAL */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(10,9,20,0.72);
+    backdrop-filter:blur(3px);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+    z-index:60;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+
+  .modal{
+    width:min(880px, 100%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:var(--ink-2);
+    border:1px solid rgba(236,223,192,0.14);
+    border-radius:20px;
+    padding:0;
+    transform:translateY(18px) scale(.98);
+    transition:transform .3s ease;
+    display:grid;
+    grid-template-columns: 320px 1fr;
+  }
+  .overlay.open .modal{ transform:translateY(0) scale(1); }
+
+  /* MODAL PHOTO DISPLAY */
+  .modal-visual{
+    background: var(--ink-3);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    border-right:1px solid rgba(236,223,192,0.1);
+  }
+
+  .modal-img {
+    max-width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border: 1px solid rgba(236,223,192,0.2);
+  }
+
+  .modal-body{ padding:34px 38px 30px; position:relative; }
+  .modal-close{
+    all:unset; cursor:pointer;
+    position:absolute; top:18px; right:20px;
+    font-family:'Jost',sans-serif; font-size:20px; color:var(--text-dim);
+    width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+  }
+  .modal-close:hover{ color:var(--vermillion); background:rgba(236,223,192,0.08); }
+
+  .modal-body .era{ font-family:'Jost',sans-serif; letter-spacing:.14em; text-transform:uppercase; font-size:11.5px; color:var(--accent, var(--sandstone)); }
+  .modal-body h3{ font-size:28px; margin-top:8px; color:var(--text-light); line-height:1.2; }
+  .modal-body .subtitle{ font-family:'Jost',sans-serif; font-size:14.5px; color:var(--parchment-dim); margin-top:6px;}
+
+  .meta-row{
+    display:flex; gap:26px; flex-wrap:wrap;
+    margin:22px 0 24px;
+    padding:16px 0;
+    border-top:1px solid rgba(236,223,192,0.12);
+    border-bottom:1px solid rgba(236,223,192,0.12);
+  }
+  .meta-row div .k{ font-family:'Jost',sans-serif; font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--text-dim); display:block; margin-bottom:3px;}
+  .meta-row div .v{ font-size:14.5px; color:var(--parchment); }
+
+  .modal-body p{ line-height:1.72; color:var(--text-dim); font-size:15.5px; margin:0 0 16px; }
+  .modal-body p strong{ color:var(--text-light); font-weight:600; }
+
+  .nav-buttons{ display:flex; justify-content:space-between; margin-top:26px; }
+  .nav-btn{
+    all:unset; cursor:pointer;
+    font-family:'Jost',sans-serif; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--parchment); display:flex; align-items:center; gap:8px;
+    padding:8px 4px;
+  }
+  .nav-btn:hover{ color:var(--accent, var(--sandstone)); }
+  .nav-btn[disabled]{ opacity:.25; pointer-events:none; }
+
+  /* FOOTER */
+  footer{
+    padding:50px 6vw 70px;
+    border-top:1px solid rgba(236,223,192,0.12);
+    display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-start;
+  }
+  footer p{ max-width:52ch; color:var(--text-dim); font-size:14px; line-height:1.65; margin:10px 0 0;}
+  .export-btn{
+    all:unset; cursor:pointer;
+    font-family:'Jost',sans-serif; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--sandstone);
+    padding:12px 20px; border-radius:30px;
+    white-space:nowrap;
+  }
+  .export-btn:hover{ background:var(--parchment); }
+
+  .export-panel{
+    display:none;
+    margin-top:18px;
+    background:var(--ink-2);
+    border:1px solid rgba(236,223,192,.15);
+    border-radius:12px;
+    padding:16px;
+    width:100%;
+  }
+  .export-panel.open{ display:block; }
+  .export-panel textarea{
+    width:100%; height:180px;
+    background:var(--ink);
+    color:var(--parchment-dim);
+    border:1px solid rgba(236,223,192,.15);
+    border-radius:8px;
+    font-family:ui-monospace, monospace;
+    font-size:11.5px;
+    padding:10px;
+    resize:vertical;
+  }
+  .export-panel .copy-btn{
+    all:unset; cursor:pointer; margin-top:10px; display:inline-block;
+    font-family:'Jost',sans-serif; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--teal); border:1px solid var(--teal); padding:8px 14px; border-radius:20px;
+  }
+  .export-panel .copy-btn:hover{ background:var(--teal); color:var(--text-light); }
+
+  @media (max-width: 720px){
+    .modal{ grid-template-columns:1fr; }
+    .modal-visual{ border-right:none; border-bottom:1px solid rgba(236,223,192,.1); padding:20px;}
+    .modal-img{ max-height:220px; }
+    .modal-body{ padding:26px 22px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-eyebrow label">An Interactive Digital Timeline</div>
+  <h1>Threads Across Time: <em>Indian Art</em>, Artifact by Artifact</h1>
+  <p class="lede">Ten works, five thousand years, one continuous thread. Scroll the river of history below and click any artifact photo to explore its story and historical context.</p>
+  <div class="hero-meta">
+    <div><span class="num">2500&nbsp;BCE</span><span class="cap">Earliest work</span></div>
+    <div><span class="num">10</span><span class="cap">Artifacts featured</span></div>
+    <div><span class="num">8</span><span class="cap">Art&nbsp;periods spanned</span></div>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="timeline-heading">
+    <h2>The Timeline</h2>
+    <div class="hint">Scroll horizontally · click a photo marker or press <kbd>Enter</kbd> to inspect</div>
+  </div>
+
+  <div class="track-wrap" id="trackWrap">
+    <svg class="river-svg" viewBox="0 0 2400 60" preserveAspectRatio="none">
+      <path d="M0,30 C 200,10 400,50 600,30 S 1000,10 1200,30 S 1600,50 1800,30 S 2200,10 2400,30"
+            fill="none" stroke="#c99a4d" stroke-opacity="0.35" stroke-width="2"/>
+    </svg>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h3 style="font-size:16px;color:var(--parchment);">Technical Specifications</h3>
+    <p>Built as a standalone interactive web application featuring high-resolution museum photography and curated historical records across 5,000 years of South Asian visual culture.</p>
+  </div>
+  <div>
+    <button class="export-btn" id="exportBtn">Export TimelineJS JSON</button>
+    <div class="export-panel" id="exportPanel">
+      <textarea id="exportText" readonly></textarea>
+      <button class="copy-btn" id="copyBtn">Copy JSON</button>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-visual" id="modalVisual"></div>
+    <div class="modal-body">
+      <button class="modal-close" id="closeBtn" aria-label="Close">&times;</button>
+      <div class="era label" id="modalEra"></div>
+      <h3 id="modalTitle"></h3>
+      <div class="subtitle" id="modalSubtitle"></div>
+      <div class="meta-row" id="modalMeta"></div>
+      <p id="modalBlurb"></p>
+      <p id="modalContext"></p>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn">&larr; Previous</button>
+        <button class="nav-btn" id="nextBtn">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function wikiImg(filename, width){
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=${width}`;
+}
+
+const ARTIFACTS = [
+  {
+    id: 1,
+    filename: 'Dancing girl of Mohenjo-daro.jpg',
+    accent: '#c99a4d',
+    era: 'Indus Valley Civilization', date: 'c. 2500 BCE',
+    title: 'The Dancing Girl of Mohenjo-daro',
+    artifact: 'Bronze figurine, lost-wax cast',
+    location: 'National Museum, New Delhi (Excavated at Mohenjo-daro)',
+    material: 'Bronze, 10.5 cm',
+    blurb: 'A small bronze figure of a young woman, hand on hip, adorned with bangles from wrist to shoulder, stands in a relaxed, weight-shifted pose. Discovered in 1926 at Mohenjo-daro, she is one of the earliest surviving metal sculptures from South Asia.',
+    context: 'Cast using the lost-wax technique nearly 4,500 years ago, the figure offers direct evidence that the Indus Valley Civilization practiced advanced, naturalistic metal sculpting alongside urban planning.'
+  },
+  {
+    id: 2,
+    filename: 'Sarnath capital.jpg',
+    accent: '#c99a4d',
+    era: 'Mauryan Empire', date: 'c. 250 BCE',
+    title: 'The Lion Capital of Ashoka',
+    artifact: 'Sandstone pillar capital',
+    location: 'Sarnath Museum, Uttar Pradesh',
+    material: 'Chunar sandstone, polished, 2.1 m',
+    blurb: 'Four lions stand back to back atop an abacus carved with four animals and wheels, resting on a bell-shaped lotus. It originally crowned a monolithic pillar erected by Emperor Ashoka at Sarnath.',
+    context: 'Commissioned after Ashoka\'s conversion to Buddhism, the capital blends symbols of the Dhamma wheel with imperial authority. Adopted in 1950 as India\'s official national emblem.'
+  },
+  {
+    id: 3,
+    filename: 'Great stupa of Sanchi.jpg',
+    accent: '#c99a4d',
+    era: 'Shunga–Satavahana Period', date: 'c. 1st century BCE',
+    title: 'The Great Stupa at Sanchi',
+    artifact: 'Stone stupa with carved gateways (toranas)',
+    location: 'Sanchi, Madhya Pradesh',
+    material: 'Sandstone hemispherical dome and gateways',
+    blurb: 'A solid hemispherical mound enclosing sacred relics, surrounded by stone railings and four ornate gateways facing the cardinal directions.',
+    context: 'Illustrates early Buddhist artwork that represented the Buddha through symbols— footprints, an empty throne, or a wheel— rather than human visual form.'
+  },
+  {
+    id: 4,
+    filename: 'Ajanta Padmapani.jpg',
+    accent: '#3d7669',
+    era: 'Gupta & Vakataka Period', date: 'c. 5th–6th century CE',
+    title: 'The Murals of the Ajanta Caves',
+    artifact: 'Rock-cut cave paintings and sculpture',
+    location: 'Ajanta Caves, Maharashtra',
+    material: 'Natural pigments on tempera/plaster',
+    blurb: 'Thirty rock-cut caves housing masterworks of Indian mural painting, depicting Jataka tales and royal court life with expressive line work and rich mineral pigments. Shown here: the celebrated Padmapani panel from Cave 1.',
+    context: 'Created under the patronage of the Vakataka dynasty, these murals established classical aesthetic conventions that influenced Buddhist cave art across Asia.'
+  },
+  {
+    id: 5,
+    filename: 'Shiva Nataraja in BM.jpg',
+    accent: '#b5382b',
+    era: 'Chola Dynasty', date: 'c. 10th–11th century CE',
+    title: 'Nataraja, Shiva as Lord of the Dance',
+    artifact: 'Bronze temple processional icon',
+    location: 'Temples & Museums across Tamil Nadu',
+    material: 'Bronze, lost-wax cast',
+    blurb: 'Shiva performs his cosmic dance within an aureole of fire, symbolizing the rhythmic creation, preservation, and dissolution of the universe.',
+    context: 'Chola bronze casters reached unmatched technical perfection, creating icons designed to be carried through cities during temple processions.'
+  },
+  {
+    id: 6,
+    filename: 'Balchand. Akbar inspecting construction for his new capital Fatehpur Sikri, Akbarnama, 1603-5, Chester Beatty Library.jpg',
+    accent: '#c99a4d',
+    era: 'Mughal Empire', date: '16th–17th century CE',
+    title: 'The Mughal Miniature Painting Tradition',
+    artifact: 'Manuscript folio, opaque watercolour and gold',
+    location: 'Imperial ateliers (Delhi, Agra, Lahore)',
+    material: 'Pigment, gold leaf, and ink on paper',
+    blurb: 'Richly detailed miniature paintings capturing court life, nature studies, and historical chronicles created by teams of specialized court artists. Shown here: Balchand\'s Akbarnama folio of Akbar inspecting the construction of Fatehpur Sikri.',
+    context: 'Mughal ateliers synthesized Persian manuscript traditions with Indian naturalism and early European artistic influences introduced by diplomatic missions.'
+  },
+  {
+    id: 7,
+    filename: 'Krishna and Radha, Kangra school, watercolor and gold, Tokyo National Museum.JPG',
+    accent: '#b5382b',
+    era: 'Rajput & Pahari Kingdoms', date: '17th–18th century CE',
+    title: 'Rajasthani & Pahari Miniature Painting',
+    artifact: 'Devotional and courtly manuscript paintings',
+    location: 'Courts of Mewar, Kishangarh & the Punjab Hills',
+    material: 'Opaque pigment on paper',
+    blurb: 'Renowned for vibrant color fields, rhythmic lines, and emotive portrayals of devotional poetry, particularly the themes of Krishna and Radha.',
+    context: 'Distinct regional workshops developed unique styles, shifting focus away from historical record-keeping toward evoking poetic moods (*bhava*).'
+  },
+  {
+    id: 8,
+    filename: 'Sheikh Zain al-Din - Brahminy Starling on Neem Tree Branch - 1780.jpg',
+    accent: '#3d7669',
+    era: 'Colonial Period', date: 'c. 1770–1850 CE',
+    title: 'Company School Painting',
+    artifact: 'Natural history studies for British patrons',
+    location: 'Calcutta, Patna, Tanjore, and Delhi studios',
+    material: 'Watercolour and gouache on paper',
+    blurb: 'Indian painters adapted traditional techniques to produce precise scientific, botanical, and cultural studies commissioned by European patrons. Shown here: a Brahminy Starling by Sheikh Zain al-Din, from the Impey Album painted for Sir Elijah and Lady Mary Impey in Calcutta.',
+    context: 'Captures a unique hybrid aesthetic resulting from the intersection of traditional courtly draftsmanship and 19th-century European documentation styles.'
+  },
+  {
+    id: 9,
+    filename: 'Bharat Mata by Abanindranath Tagore.jpg',
+    accent: '#c99a4d',
+    era: 'Bengal School', date: 'c. 1905–1920s CE',
+    title: 'The Bengal School Revival',
+    artifact: 'Wash-technique paintings on paper',
+    location: 'Government College of Art, Calcutta',
+    material: 'Watercolour wash on paper',
+    blurb: 'A nationalist art movement led by Abanindranath Tagore that rejected Western academic realism in favor of evocative Japanese and Indian watercolor washes. Shown here: Tagore\'s 1905 painting Bharat Mata (Mother India).',
+    context: 'Formed during the Swadeshi movement, marking the birth of modern conscious national art identity in 20th-century India.'
+  },
+  {
+    id: 10,
+    filename: 'MFHussain2.jpg',
+    accent: '#b5382b',
+    era: 'Post-Independence Modernism', date: '1947 CE — present',
+    title: 'The Progressive Artists\' Group',
+    artifact: 'Modern studio painting and sculpture',
+    location: 'Bombay (Mumbai)',
+    material: 'Oil, canvas, and mixed media',
+    blurb: 'Founded in 1947 by artists including F.N. Souza, M.F. Husain, and S.H. Raza, fusing international avant-garde trends with Indian themes. Pictured: M.F. Husain, one of the group\'s founding members.',
+    context: 'Established an independent voice for modern Indian art, balancing global modernist idioms with distinct cultural roots.'
+  }
+];
+
+const track = document.getElementById('track');
+
+function buildImgHtml(a, cssClass, width){
+  const url = wikiImg(a.filename, width);
+  const initials = a.title.split(' ').filter(w => /^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('') || 'IN';
+  return `<img src="${url}" alt="${a.title}" class="${cssClass}" loading="lazy"
+            onerror="this.onerror=null; this.parentElement.classList.add('img-fallback'); this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback-glyph',textContent:'${initials}'}));" />`;
+}
+
+ARTIFACTS.forEach((a, i)=>{
+  const node = document.createElement('div');
+  node.className = 'node';
+  node.style.setProperty('--accent', a.accent);
+
+  node.innerHTML = `
+    <div class="stem"></div>
+    <div class="dot"></div>
+    <button class="badge-btn" data-index="${i}" aria-haspopup="dialog">
+      <div class="img-wrap">
+        ${buildImgHtml(a, 'artifact-img', 240)}
+      </div>
+      <span class="era">${a.era}</span>
+      <span class="date">${a.date}</span>
+      <span class="title">${a.title}</span>
+      <span class="artifact">${a.artifact}</span>
+    </button>
+  `;
+  track.appendChild(node);
+});
+
+const overlay = document.getElementById('overlay');
+const modalVisual = document.getElementById('modalVisual');
+const modalEra = document.getElementById('modalEra');
+const modalTitle = document.getElementById('modalTitle');
+const modalSubtitle = document.getElementById('modalSubtitle');
+const modalMeta = document.getElementById('modalMeta');
+const modalBlurb = document.getElementById('modalBlurb');
+const modalContext = document.getElementById('modalContext');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+let currentIndex = 0;
+
+function openModal(index){
+  currentIndex = index;
+  const a = ARTIFACTS[index];
+
+  modalVisual.innerHTML = buildImgHtml(a, 'modal-img', 900);
+  modalEra.textContent = a.era + ' · ' + a.date;
+  modalEra.style.color = a.accent;
+  modalTitle.textContent = a.title;
+  modalSubtitle.textContent = a.artifact;
+  modalMeta.innerHTML = `
+    <div><span class="k">Location</span><span class="v">${a.location}</span></div>
+    <div><span class="k">Material</span><span class="v">${a.material}</span></div>
+  `;
+  modalBlurb.textContent = a.blurb;
+  modalContext.innerHTML = '<strong>Historical context: </strong>' + a.context;
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === ARTIFACTS.length - 1;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+track.addEventListener('click', e=>{
+  const btn = e.target.closest('.badge-btn');
+  if(btn) openModal(Number(btn.dataset.index));
+});
+
+document.getElementById('closeBtn').addEventListener('click', closeModal);
+overlay.addEventListener('click', e=>{ if(e.target === overlay) closeModal(); });
+
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') closeModal();
+  if(overlay.classList.contains('open')){
+    if(e.key === 'ArrowRight' && !nextBtn.disabled) openModal(currentIndex+1);
+    if(e.key === 'ArrowLeft' && !prevBtn.disabled) openModal(currentIndex-1);
+  }
+});
+
+prevBtn.addEventListener('click', ()=>{ if(currentIndex>0) openModal(currentIndex-1); });
+nextBtn.addEventListener('click', ()=>{ if(currentIndex<ARTIFACTS.length-1) openModal(currentIndex+1); });
+
+/* Year Parsing for TimelineJS Export */
+function parseYear(dateStr) {
+  const isBCE = dateStr.includes('BCE');
+  const match = dateStr.match(/\d+/);
+  if (!match) return 1947;
+  const val = parseInt(match[0], 10);
+  return isBCE ? -val : val;
+}
+
+function buildTimelineJSON(){
+  const events = ARTIFACTS.map(a=>({
+    media: { url: wikiImg(a.filename, 900), caption: a.title },
+    start_date: { year: parseYear(a.date) },
+    text: {
+      headline: a.title,
+      text: `<p><strong>${a.artifact}</strong> (${a.era})</p><p>${a.blurb}</p><p>${a.context}</p>`
+    }
+  }));
+  return JSON.stringify({
+    title: {
+      text: {
+        headline: "Threads Across Time: Indian Art",
+        text: "A visual journey through the artistic traditions of South Asia."
+      }
+    },
+    events
+  }, null, 2);
+}
+
+const exportBtn = document.getElementById('exportBtn');
+const exportPanel = document.getElementById('exportPanel');
+const exportText = document.getElementById('exportText');
+
+exportBtn.addEventListener('click', ()=>{
+  exportPanel.classList.toggle('open');
+  if(exportPanel.classList.contains('open') && !exportText.value){
+    exportText.value = buildTimelineJSON();
+  }
+});
+
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  exportText.select();
+  document.execCommand('copy');
+});
+</script>
+
+</body>
+</html>
